@@ -1,0 +1,22 @@
+name: Sync to Hugging Face
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: huggingface/hub-sync@main
+        with:
+          github_repo_id: ${{ github.repository }}
+          huggingface_repo_id: your-user/your-space
+          hf_token: ${{ secrets.HF_TOKEN }}
+          repo_type: space
+          space_sdk: gradio
